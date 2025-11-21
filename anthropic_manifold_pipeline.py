@@ -9,11 +9,12 @@ license: MIT
 """
 
 """
-Source: https://github.com/jeremysears/pipelines/blob/main/examples/pipelines/providers/anthropic_manifold_pipeline.py
+Source: https://github.com/jeremysears/anthropic-manifold-pipeline/blob/main/anthropic_manifold_pipeline.py
 
+Jsears version: 0.2
 Jsears Updates:
 
-Updated models.  Create a new APK key and execute this:
+Updated models (had to remove top_p arg).  Create a new APK key and execute this:
 
 curl https://api.anthropic.com/v1/models \
   -H "X-Api-Key: <api-key>" \
@@ -28,13 +29,14 @@ curl https://api.anthropic.com/v1/models \
 Comment out any models you don't need.
 """
 
-import os
-import requests
 import json
+import os
 import time
-from typing import List, Union, Generator, Iterator
-from pydantic import BaseModel, Field
+from typing import Generator, Iterator, List, Union
+
+import requests
 from open_webui.utils.misc import pop_system_message
+from pydantic import BaseModel, Field
 
 
 class Pipe:
